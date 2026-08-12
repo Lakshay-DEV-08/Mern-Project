@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-[#0b0f17] text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white min-h-screen;
+  }
+}
+
+/* Custom Components & Utilities */
+@layer components {
+  /* Dark Card with Subtle Border and Hover Glow */
+  .card-dark {
+    @apply bg-[#151c2c] border border-slate-800/80 rounded-2xl p-6 shadow-xl shadow-black/40 transition-all duration-300 hover:border-indigo-500/40;
+  }
+
+  /* Primary Gradient Button */
+  .btn-primary {
+    @apply bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-indigo-500/20 active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2;
+  }
+
+  /* Secondary Dark Button */
+  .btn-secondary {
+    @apply bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-5 py-2.5 rounded-xl border border-slate-700 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2;
+  }
+
+  /* Input Fields with Focus Glow */
+  .input-field {
+    @apply bg-[#0b0f17] border border-slate-700/80 rounded-xl px-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-200;
+  }
+}
+
+/* Custom Scrollbar for Dark Theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0f17;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
