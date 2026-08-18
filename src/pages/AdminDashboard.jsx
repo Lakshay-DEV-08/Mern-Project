@@ -19,6 +19,7 @@ const AdminDashboard = () => {
   const [productForm, setProductForm] = useState(emptyProductForm);
   const [editingProductId, setEditingProductId] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
 
   const user = useSelector((state) => state.auth.user);
   const statusOptions = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
@@ -64,30 +65,68 @@ const AdminDashboard = () => {
     }
   };
 
+  const handleFileUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      toast.error('Please select a valid image file');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('image', file);
+
+    setIsUploading(true);
+    try {
+      const { data } = await axiosInstance.post('/upload', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      setProductForm((prev) => ({ ...prev, image: data.url }));
+      toast.success('Image uploaded to Cloudinary! 📸');
+    } catch (error) {
+      console.error('Image Upload Error:', error);
+      toast.error(error.response?.data?.message || 'Failed to upload image');
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
   const handleProductSubmit = async (e) => {
     e.preventDefault();
+
+    if (!user || !user.token) {
+      toast.error('Session expired or admin token missing. Please log in again.');
+      return;
+    }
+
     setIsLoading(true);
 
     try {
       const payload = {
-        ...productForm,
+        name: productForm.name.trim(),
+        description: productForm.description.trim(),
+        category: productForm.category.trim(),
+        image: productForm.image?.trim() || 'https://res.cloudinary.com/demo/image/upload/v1571218039/sample.jpg',
         price: Number(productForm.price),
         countInStock: Number(productForm.countInStock),
       };
 
       if (editingProductId) {
         await axiosInstance.put(`/products/${editingProductId}`, payload);
-        toast.success('Product updated successfully');
+        toast.success('Product updated successfully! ✅');
       } else {
         await axiosInstance.post('/products', payload);
-        toast.success('Product created successfully');
+        toast.success('Product created successfully! 🎉');
       }
 
       setProductForm(emptyProductForm);
       setEditingProductId(null);
       fetchProducts();
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Failed to save product');
+      console.error('Save Product Error:', error);
+      const errMsg = error.response?.data?.message || 'Failed to save product';
+      toast.error(errMsg);
     } finally {
       setIsLoading(false);
     }
@@ -103,10 +142,11 @@ const AdminDashboard = () => {
       category: product.category || '',
       countInStock: product.countInStock || '',
     });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleDeleteProduct = async (productId) => {
-    if (!window.confirm('Delete this product?')) return;
+    if (!window.confirm('Are you sure you want to delete this product?')) return;
 
     try {
       await axiosInstance.delete(`/products/${productId}`);
@@ -276,12 +316,41 @@ const AdminDashboard = () => {
               onChange={(e) => setProductForm({ ...productForm, countInStock: e.target.value })}
               required
             />
-            <input
-              className="input-field w-full text-sm"
-              placeholder="Image URL"
-              value={productForm.image}
-              onChange={(e) => setProductForm({ ...productForm, image: e.target.value })}
-            />
+            <div className="space-y-2">
+              <label className="block text-xs font-semibold text-slate-400">Product Image (URL or Upload)</label>
+              <div className="flex gap-2 items-center">
+                <input
+                  className="input-field flex-1 text-sm"
+                  placeholder="https://example.com/image.jpg"
+                  value={productForm.image}
+                  onChange={(e) => setProductForm({ ...productForm, image: e.target.value })}
+                />
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="cursor-pointer px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-semibold border border-slate-700 inline-flex items-center gap-1.5 transition-colors">
+                  <Plus className="w-3.5 h-3.5 text-indigo-400" />
+                  {isUploading ? 'Uploading to Cloudinary...' : 'Upload Image File'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleFileUpload}
+                    disabled={isUploading}
+                    className="hidden"
+                  />
+                </label>
+                {productForm.image && (
+                  <span className="text-xs text-emerald-400 truncate max-w-[200px]">
+                    Image ready
+                  </span>
+                )}
+              </div>
+              {productForm.image && (
+                <div className="mt-2 w-20 h-20 rounded-xl overflow-hidden border border-slate-700">
+                  <img src={productForm.image} alt="Preview" className="w-full h-full object-cover" />
+                </div>
+              )}
+            </div>
+
             <textarea
               className="input-field w-full text-sm min-h-[100px]"
               placeholder="Description"
@@ -290,8 +359,8 @@ const AdminDashboard = () => {
               required
             />
 
-            <button type="submit" disabled={isLoading} className="btn-primary w-full py-3 text-sm font-semibold rounded-xl">
-              {isLoading ? 'Saving...' : editingProductId ? 'Update Product' : 'Create Product'}
+            <button type="submit" disabled={isLoading || isUploading} className="btn-primary w-full py-3 text-sm font-semibold rounded-xl">
+              {isLoading ? 'Saving Product...' : editingProductId ? 'Update Product' : 'Create Product'}
             </button>
 
             {editingProductId && (

@@ -43,7 +43,7 @@ async function main() {
   const adminUser = await req('/auth/register', 'POST', { name: 'Admin', email: adminEmail, password: '123456' });
   const adminToken = adminUser.token;
 
-  const { default: User } = await import('file://' + 'G:/Project/backend/models/userModel.js');
+  const { default: User } = await import('./models/userModel.js');
   const mongoose = await import('mongoose');
   await mongoose.default.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/ecommerce');
   await User.findOneAndUpdate({ email: adminEmail }, { $set: { isAdmin: true, role: 'admin' } }, { upsert: true, new: true, setDefaultsOnInsert: true });

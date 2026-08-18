@@ -52,14 +52,18 @@ export const createProduct = async (req, res) => {
   try {
     const { name, price, description, image, category, countInStock } = req.body;
 
+    if (!req.user || !req.user._id) {
+      return res.status(401).json({ message: 'Not authorized, no token provided' });
+    }
+
     const product = new Product({
-      name: name || 'Sample Name',
-      price: price || 0,
+      name: name?.trim() || 'Sample Product',
+      price: Number(price) >= 0 ? Number(price) : 0,
       user: req.user._id,
-      image: image || '/images/sample.jpg',
-      category: category || 'Sample Category',
-      countInStock: countInStock || 0,
-      description: description || 'Sample Description',
+      image: image?.trim() || 'https://res.cloudinary.com/demo/image/upload/v1571218039/sample.jpg',
+      category: category?.trim() || 'General',
+      countInStock: Number(countInStock) >= 0 ? Number(countInStock) : 0,
+      description: description?.trim() || 'Sample Description',
     });
 
     const createdProduct = await product.save();
@@ -79,12 +83,12 @@ export const updateProduct = async (req, res) => {
     const product = await Product.findById(req.params.id);
 
     if (product) {
-      product.name = name || product.name;
-      product.price = price !== undefined ? price : product.price;
-      product.description = description || product.description;
-      product.image = image || product.image;
-      product.category = category || product.category;
-      product.countInStock = countInStock !== undefined ? countInStock : product.countInStock;
+      product.name = name?.trim() || product.name;
+      product.price = price !== undefined ? Number(price) : product.price;
+      product.description = description?.trim() || product.description;
+      product.image = image?.trim() || product.image;
+      product.category = category?.trim() || product.category;
+      product.countInStock = countInStock !== undefined ? Number(countInStock) : product.countInStock;
 
       const updatedProduct = await product.save();
       res.json(updatedProduct);
@@ -92,6 +96,6 @@ export const updateProduct = async (req, res) => {
       res.status(404).json({ message: 'Product not found' });
     }
   } catch (error) {
-    res.status(500).json({ message: 'Server Error' });
+    res.status(500).json({ message: error.message || 'Server Error' });
   }
 };

@@ -1,341 +1,299 @@
-# MERN Store
+# 🛒 MERN-STORE — Full-Stack MERN E-Commerce Platform
 
-A full-stack ecommerce application built with the MERN stack, designed for modern online shopping with secure authentication, product management, cart flow, order tracking, and an admin dashboard.
+<p align="center">
+  <img src="https://images.unsplash.com/photo-1557821552-17105176677c?w=1200&auto=format&fit=crop&q=80" alt="NexusStore Banner" width="100%" style="border-radius: 12px;" />
+</p>
 
-This project includes both the backend API and a React + Vite frontend, making it suitable for learning, portfolio work, or as a base for a production-ready ecommerce product.
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-18.x%20%7C%2020.x-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express.js-4.x-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/React-19.x-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-5.x-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind" />
+  <img src="https://img.shields.io/badge/Redux_Toolkit-State-764ABC?style=for-the-badge&logo=redux&logoColor=white" alt="Redux" />
+</p>
 
-## Overview
+---
 
-MERN Store is a complete shopping platform that allows users to:
+## 📖 Table of Contents
 
-- browse products
-- add products to cart
-- manage shipping details
-- place orders
-- track their order history
-- cancel orders
-- download invoice PDFs
+- [🌟 Project Overview](#-project-overview)
+- [✨ Key Features](#-key-features)
+  - [👤 Customer Facing](#-customer-facing)
+  - [🛡️ Admin Dashboard](#️-admin-dashboard)
+  - [🔒 Security & Architecture](#-security--architecture)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [📂 Project Architecture](#-project-architecture)
+- [🔌 API Endpoints Reference](#-api-endpoints-reference)
+- [🚀 Quickstart & Local Setup](#-quickstart--local-setup)
+- [🌐 Production Deployment Guide (Render)](#-production-deployment-guide-render)
+- [📄 Invoice Generation System](#-invoice-generation-system)
+- [🛡️ Security Best Practices](#️-security-best-practices)
+- [🤝 Contributing & License](#-contributing--license)
 
-Admin users can:
+---
 
-- manage product catalog
-- create, update, and delete products
-- view all customer orders
-- update order status
-- monitor revenue and sales metrics
+## 🌟 Project Overview
 
-## Tech Stack
+**MERN-STORE** is a modern, high-performance, full-stack **MERN** (MongoDB, Express.js, React, Node.js) e-commerce web application. Designed with speed, security, and user experience in mind, it features a **unified single-port architecture** where the Node.js backend serves both RESTful API routes and the compiled React Single Page Application (SPA), eliminating CORS complexities and providing zero-friction deployment to cloud platforms like **Render**, **Railway**, or **AWS**.
 
-### Frontend
-- React 19
-- Vite
-- Redux Toolkit
-- React Router DOM
-- Axios
-- Framer Motion
-- Tailwind CSS
-- Lucide React
-- React Hot Toast
-- jsPDF + jsPDF AutoTable
-- Stripe React integration
+---
 
-### Backend
-- Node.js
-- Express.js
-- MongoDB with Mongoose
-- JWT Authentication
-- Cookie-based auth
-- Express Rate Limiting
-- CORS
-- Helmet
-- Cloudinary integration
-- Stripe payment support
+## ✨ Key Features
 
-## Key Features
+### 👤 Customer Facing
+- **🛍️ Dynamic Product Catalog**: Browse products with real-time stock indicators, price badges, category filtering, and responsive grid layouts.
+- **🔍 Deep Product Details**: Rich product view with high-resolution imagery, detailed descriptions, and instant add-to-cart controls.
+- **🛒 Persistent Shopping Cart**: Real-time quantity adjustment, stock limit validation, and automatic subtotal/tax calculations.
+- **💳 Multi-Step Checkout Flow**:
+  - Shipping address collection & validation
+  - Real-time tax (GST) and dynamic shipping charge calculation (Free shipping above threshold)
+  - Secure payment processing via Stripe integration
+- **📦 Order History & Tracking**: View order status progression (`Pending` ➔ `Processing` ➔ `Shipped` ➔ `Delivered`).
+- **🧾 Instant PDF Invoice Download**: Generate and download professional, formatted PDF invoices directly in the browser using `jsPDF`.
 
-### 1. User Authentication
-- User registration and login
-- JWT token-based authentication
-- Secure cookie handling
-- Protected routes for authenticated users
-- Admin-only access control
+### 🛡️ Admin Dashboard
+- **📊 Business Analytics**: Real-time overview of Total Revenue, Total Orders, Delivered Shipments, and Cancelled Orders.
+- **➕ Product Management**:
+  - Add new products with direct image file upload to **Cloudinary** or custom image URLs.
+  - In-place editing of price, description, categories, and inventory stock counts.
+  - Delete products with confirmation safeguards.
+- **🚚 Live Order Status Controls**: Instantly change customer order statuses with automated delivery date updates.
 
-What it does:
-- prevents unauthorized access to private pages and APIs
-- separates customer and admin functionality
-- keeps session management secure and efficient
+### 🔒 Security & Architecture
+- **🔑 JWT Dual-Authentication**: Dual support for `Authorization: Bearer <token>` headers and `httpOnly` secure cookies.
+- **🛡️ Role-Based Access Control (RBAC)**: Route guard middlewares restricting administrative routes.
+- **⏱️ Smart Rate Limiting**: Built-in protection against DDoS and brute-force attacks via `express-rate-limit`.
+- **⚡ Unified Single-Port Serving**: In production, Express hosts Vite-built static frontend assets and API endpoints simultaneously.
 
-### 2. Product Catalog
-- Fetch all products from MongoDB
-- View individual product details
-- Product card layout for storefront display
-- Admin product creation, editing, and deletion
+---
 
-What it does:
-- gives customers a clear shopping experience
-- makes product management easy for admin users
-- supports inventory-based product flow
+## 🛠️ Tech Stack
 
-### 3. Shopping Cart and Checkout
-- add/remove items from cart
-- update product quantity
-- store cart in local storage
-- shipping address form
-- payment method selection
-- order placement flow
+### **Frontend**
+| Layer | Technology |
+| :--- | :--- |
+| **Framework** | [React 19](https://react.dev/) with [Vite](https://vitejs.dev/) |
+| **State Management** | [Redux Toolkit](https://redux-toolkit.js.org/) + React Redux |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) + Custom Glassmorphism UI |
+| **Routing** | [React Router v7](https://reactrouter.com/) |
+| **Icons & Animation** | [Lucide React](https://lucide.dev/) & [Framer Motion](https://www.framer.com/motion/) |
+| **HTTP Client** | [Axios](https://axios-http.com/) (with dynamic auth interceptors) |
+| **PDF Generation** | [jsPDF](https://github.com/parallax/jsPDF) & [jsPDF-AutoTable](https://github.com/simonbengtsson/jsPDF-AutoTable) |
+| **Notifications** | [React Hot Toast](https://react-hot-toast.com/) |
 
-What it does:
-- simplifies the buyer journey from cart to purchase
-- keeps checkout logic organized and user-friendly
-- supports common ecommerce purchase flows
+### **Backend**
+| Layer | Technology |
+| :--- | :--- |
+| **Runtime & Server** | [Node.js](https://nodejs.org/) & [Express.js](https://expressjs.com/) (ES Modules) |
+| **Database** | [MongoDB Atlas](https://www.mongodb.com/atlas) with [Mongoose ODM](https://mongoosejs.com/) |
+| **Authentication** | [JSON Web Tokens (JWT)](https://jwt.io/) & [Bcrypt.js](https://github.com/dcodeIO/bcrypt.js) |
+| **Media Storage** | [Cloudinary SDK](https://cloudinary.com/) + [Multer](https://github.com/expressjs/multer) |
+| **Payment Gateway** | [Stripe SDK](https://stripe.com/) |
+| **Security** | [Helmet](https://helmetjs.github.io/), [CORS](https://github.com/expressjs/cors), [Express Rate Limit](https://github.com/express-rate-limit/express-rate-limit) |
 
-### 4. Order Management
-- create orders after checkout
-- view current and past orders
-- cancel orders
-- admin updates order status
-- support for invoice generation
+---
 
-What it does:
-- gives customers visibility into their purchases
-- enables operational workflow for store administrators
-- helps track fulfillment stages like Pending, Processing, Shipped, Delivered, and Cancelled
+## 📂 Project Architecture
 
-### 5. Admin Dashboard
-- total revenue summary
-- total order count
-- delivered order count
-- cancelled order count
-- product management form
-- order status change controls
-
-What it does:
-- centralizes store administration into one dashboard
-- supports business monitoring and operational control
-- reduces manual work for product and order handling
-
-### 6. Invoice Generation
-- customer can download invoice as PDF
-- includes order totals and item breakdown
-
-What it does:
-- improves post-purchase experience
-- provides a professional receipt for customers
-
-### 7. Security and Performance
-- JWT-based route protection
-- admin authorization checks
-- rate limiting
-- CORS configuration
-- MongoDB connection management
-- Cloudinary upload support for images
-
-What it does:
-- reduces abuse and high-traffic attacks
-- protects restricted endpoints
-- improves reliability of the application
-
-## Project Structure
-
-```bash
+```plaintext
 MERN-Project/
-├── backend/
-│   ├── config/
-│   │   ├── cloudinary.js
-│   │   └── db.js
-│   ├── controllers/
-│   │   ├── authController.js
-│   │   ├── cartController.js
-│   │   ├── orderController.js
-│   │   └── productController.js
-│   ├── middleware/
-│   │   ├── authMiddleware.js
-│   │   ├── errorMiddleware.js
-│   │   └── uploadMiddleware.js
-│   ├── models/
-│   │   ├── Cart.js
-│   │   ├── Coupon.js
-│   │   ├── Order.js
-│   │   ├── Product.js
-│   │   ├── productModel.js
-│   │   ├── User.js
-│   │   └── userModel.js
-│   ├── routes/
-│   │   ├── authRoutes.js
-│   │   ├── cartRoutes.js
-│   │   ├── orderRoutes.js
-│   │   └── productRoutes.js
-│   ├── utils/
-│   │   ├── cloudinaryUpload.js
-│   │   └── generateTokens.js
-│   ├── .env
-│   ├── package.json
-│   ├── server.js
-│   ├── verify-flows.js
-│   └── verify-order-flows.js
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   ├── index.html
-│   ├── package.json
-│   ├── vite.config.js
-│   └── README.md
-├── .gitignore
-├── README.md
-└── package.json
+├── config/                  # Configuration helpers
+│   ├── cloudinary.js        # Cloudinary SDK credentials & setup
+│   └── db.js                # MongoDB connection handler
+├── controllers/             # Controller logic (Request handlers)
+│   ├── authController.js    # Register, login, profile, logout
+│   ├── cartController.js    # Add to cart, update qty, remove
+│   ├── orderController.js   # Order creation, list, status patch, cancel
+│   └── productController.js # CRUD handlers for products
+├── middleware/              # Express middlewares
+│   ├── authMiddleware.js    # JWT verification & admin guard
+│   ├── errorMiddleware.js   # Custom 404 & global error handler
+│   └── uploadMiddleware.js  # Multer memory storage filter
+├── models/                  # Mongoose data schemas
+│   ├── userModel.js         # User schema & password hashing
+│   ├── productModel.js      # Product schema & inventory tracking
+│   ├── orderModel.js        # Order schema, address & billing breakdown
+│   └── Cart.js              # User cart schema
+├── routes/                  # API Route declarations
+│   ├── authRoutes.js        # /api/auth
+│   ├── cartRoutes.js        # /api/cart
+│   ├── orderRoutes.js       # /api/orders
+│   ├── productRoutes.js     # /api/products
+│   └── uploadRoutes.js      # /api/upload (Cloudinary)
+├── src/                     # React Frontend Source Code
+│   ├── app/                 # Redux Store configuration
+│   ├── components/          # Reusable UI (Navbar, Route Guards, Cards)
+│   ├── features/            # Redux Slices (auth, products, cart, order)
+│   ├── pages/               # Views (Home, Cart, Checkout, Admin, Orders)
+│   ├── utils/               # Axios instance & PDF Invoice Generator
+│   ├── App.jsx              # Main React App & Route table
+│   ├── main.jsx             # React DOM entry point
+│   └── index.css            # Tailwind styles & theme variables
+├── public/                  # Static public assets
+├── dist/                    # Production built frontend bundle (Vite)
+├── server.js                # Main Express server & SPA handler
+├── vite.config.js           # Vite configuration & dev proxy
+└── package.json             # Root dependencies & unified scripts
 ```
 
-## Installation Guide
+---
 
-### Prerequisites
+## 🔌 API Endpoints Reference
 
-Before running the project, make sure you have:
+### 🔐 Authentication (`/api/auth`)
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Public | Register new user account |
+| `POST` | `/api/auth/login` | Public | Authenticate user & get 30-day token |
+| `POST` | `/api/auth/logout` | Public | Clear authentication cookies |
+| `GET` | `/api/auth/profile` | Private | Get currently logged-in user profile |
 
-- Node.js installed
-- MongoDB running locally or a MongoDB Atlas cluster
-- npm or yarn installed
-- Git installed
+### 📦 Products (`/api/products`)
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/products` | Public | Fetch all products list |
+| `GET` | `/api/products/:id` | Public | Fetch single product by ID |
+| `POST` | `/api/products` | Admin | Create a new product |
+| `PUT` | `/api/products/:id` | Admin | Update product details |
+| `DELETE`| `/api/products/:id` | Admin | Delete a product |
 
-### Step 1: Clone the Repository
+### 🛒 Cart & Upload (`/api/cart`, `/api/upload`)
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/cart` | Private | Get user's active cart |
+| `POST` | `/api/cart` | Private | Add product or update item quantity |
+| `DELETE`| `/api/cart/:productId`| Private | Remove item from cart |
+| `POST` | `/api/upload` | Admin | Upload image to Cloudinary (multipart/form-data) |
 
+### 🧾 Orders (`/api/orders`)
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/orders` | Private | Place a new customer order |
+| `GET` | `/api/orders/myorders` | Private | Get all orders of logged-in user |
+| `GET` | `/api/orders` | Admin | Get all system orders |
+| `PATCH`| `/api/orders/:id/status`| Admin | Update order delivery status |
+| `DELETE`| `/api/orders/:id` | Private/Admin | Cancel customer order |
+
+---
+
+## 🚀 Quickstart & Local Setup
+
+### 1️⃣ Prerequisites
+- **Node.js**: v18.x or v20.x installed
+- **MongoDB**: A free MongoDB Atlas cluster or local MongoDB instance
+
+### 2️⃣ Clone & Install
 ```bash
-git clone <your-repository-url>
-cd MERN-Project
-```
+# Clone the repository
+git clone https://github.com/your-username/mern-ecommerce.git
+cd mern-ecommerce
 
-### Step 2: Install Backend Dependencies
-
-```bash
-cd backend
+# Install dependencies
 npm install
 ```
 
-### Step 3: Install Frontend Dependencies
-
-```bash
-cd ../frontend
-npm install
-```
-
-### Step 4: Configure Environment Variables
-
-Create a `.env` file inside the `backend` folder with the following values:
+### 3️⃣ Environment Variables Configuration
+Create a `.env` file in the root directory:
 
 ```env
+# Server Configuration
 PORT=5000
 NODE_ENV=development
-MONGO_URI=mongodb://localhost:27017/ecommerce
-JWT_ACCESS_SECRET=your_access_secret_key
-JWT_REFRESH_SECRET=your_refresh_secret_key
 CLIENT_URL=http://localhost:5173
+
+# Database Connection
+MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/ecommerce?retryWrites=true&w=majority
+
+# JWT Authentication Secrets
+JWT_ACCESS_SECRET=your_jwt_access_secret_key_here
+JWT_REFRESH_SECRET=your_jwt_refresh_secret_key_here
+
+# Cloudinary (Image Uploads)
 CLOUD_NAME=your_cloudinary_cloud_name
 CLOUD_API_KEY=your_cloudinary_api_key
 CLOUD_API_SECRET=your_cloudinary_api_secret
-STRIPE_SECRET_KEY=your_stripe_secret_key
-STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
+
+# Stripe Payment Gateway (Optional)
+STRIPE_SECRET_KEY=sk_test_your_stripe_key
+STRIPE_WEBHOOK_SECRET=whsec_your_webhook_key
 ```
 
-> Replace the sample values with your own working credentials.
+### 4️⃣ Running the Application
 
-### Step 5: Start the Backend
-
+#### 🛠️ Development Mode (Hot Reloading for Frontend & Backend):
 ```bash
-cd backend
 npm run dev
 ```
+- Frontend UI: `http://localhost:5173`
+- Backend API: `http://localhost:5000`
 
-The backend will run on:
-
+#### 📦 Single-Port Production Mode (Testing local Render build):
 ```bash
-http://localhost:5000
+# Step 1: Build Vite bundle
+npm run build
+
+# Step 2: Start unified server
+npm start
 ```
+- Open `http://localhost:5000` (Frontend & Backend run simultaneously on port 5000).
 
-### Step 6: Start the Frontend
+---
 
-```bash
-cd frontend
-npm run dev
-```
+## 🌐 Production Deployment Guide (Render)
 
-The frontend will run on:
+Deploying this project to [Render](https://render.com/) is straightforward due to the single-port design:
 
-```bash
-http://localhost:5173
-```
+1. **Push your code to GitHub / GitLab**.
+2. **Log in to Render** and click **New + ➔ Web Service**.
+3. **Connect your repository** and configure the service:
+   - **Name**: `mern-store` (or your preferred name)
+   - **Environment**: `Node`
+   - **Region**: Closest to your users (e.g., *Singapore / Frankfurt / Oregon*)
+   - **Branch**: `main`
+   - **Build Command**: `npm install && npm run build`
+   - **Start Command**: `npm start`
+4. **Add Environment Variables** under the **Environment** tab:
+   - `NODE_ENV`: `production`
+   - `MONGO_URI`: `mongodb+srv://...`
+   - `JWT_ACCESS_SECRET`: `your_random_secret_string`
+   - `JWT_REFRESH_SECRET`: `your_random_secret_string`
+   - `CLOUD_NAME`: `your_cloudinary_cloud_name`
+   - `CLOUD_API_KEY`: `your_cloudinary_api_key`
+   - `CLOUD_API_SECRET`: `your_cloudinary_api_secret`
+   *(Render automatically assigns the `PORT` variable)*
+5. Click **Create Web Service**. Your full-stack store will go live in a few minutes!
 
-## Running the Application
+---
 
-Once both servers are running:
+## 📄 Invoice Generation System
 
-1. Open the frontend in your browser.
-2. Register a new account or log in.
-3. Browse products and add items to the cart.
-4. Proceed to checkout and place the order.
-5. Access the My Orders page to view order details and download invoices.
-6. Log in as an admin to access product and order management.
+The platform includes a client-side PDF billing invoice engine:
+- Built with **`jsPDF`** and **`jspdf-autotable`**.
+- Automatically populates:
+  - Unique Order ID, Invoice Date, Customer Details & Shipping Address
+  - Product line items, quantities, and per-item pricing
+  - Tax (GST 18%), Shipping Charge calculations, and Total Amount Due
+  - Professional tabular format with brand styling
+- Generates downloadable `invoice_<order_id>.pdf` directly without consuming server processing bandwidth.
 
-## Admin Access
+---
 
-This project supports admin roles. To access the admin dashboard:
+## 🛡️ Security Best Practices
 
-- either create a user with admin privileges in the database
-- or update an existing user document with `role: "admin"` or `isAdmin: true`
+- **Password Hashing**: Passwords are automatically hashed with 10-round salt `bcryptjs` before storage.
+- **Secure Token Lifecycle**: Access tokens are signed with cryptographic secrets and validated on all sensitive operations.
+- **CORS & Rate Protection**: Configured for cross-origin isolation and API rate-limiting against abusive endpoints.
+- **Input Sanitization**: Mongoose schemas enforce data types, email formats, and string limits.
 
-Then log in to the app and access the admin route from the navbar.
+---
 
-## API Endpoints
+## 🤝 Contributing & License
 
-### Auth
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `POST /api/auth/logout`
-- `GET /api/auth/profile`
-- `GET /api/auth/check`
+Contributions, issues, and feature requests are welcome! Feel free to open an issue or submit a pull request.
 
-### Products
-- `GET /api/products`
-- `GET /api/products/:id`
-- `POST /api/products` (Admin)
-- `PUT /api/products/:id` (Admin)
-- `DELETE /api/products/:id` (Admin)
 
-### Orders
-- `POST /api/orders`
-- `GET /api/orders`
-- `GET /api/orders/myorders`
-- `PATCH /api/orders/:id/status` (Admin)
-- `DELETE /api/orders/:id`
-
-## Notes
-
-- The application uses localStorage for cart persistence on the frontend.
-- JWT tokens are set as cookies for authentication.
-- Cloudinary is included to support image uploads and media management.
-- Stripe packages are present in the project for future checkout/payment integration.
-- The app is structured in a way that can be easily extended with additional ecommerce features such as coupons, reviews, search, filtering, and payment gateways.
-
-## Future Enhancements
-
-Potential improvements for this project include:
-
-- product search and filtering
-- category-based browsing
-- wishlist/favorites
-- coupon and discount logic
-- real Stripe checkout integration
-- user profile management
-- review and rating system
-- admin analytics charts
-- deployment to Vercel/Render/Netlify
-
-## License
-
-This project is provided for educational and portfolio purposes. You may use, modify, and extend it according to your project requirements.
-
-## Contact
-
-For questions or support, feel free to reach out through the project repository or your preferred communication channel.
-
-## Summary
-
-MERN Store is a practical ecommerce project that combines a secure backend, modern frontend, and real shopping workflows. It covers the essentials of a production-ready online store and serves as a strong base for further feature development and deployment.
+<p align="center">
+  Made with ❤️ by Full-Stack Developers
+</p>

@@ -1,6 +1,9 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/userModel.js';
 
+const getAccessSecret = () =>
+  process.env.JWT_ACCESS_SECRET || process.env.JWT_SECRET || 'mern_ecom_jwt_secret_key_2026_secure';
+
 export const protect = async (req, res, next) => {
   let token;
 
@@ -15,8 +18,14 @@ export const protect = async (req, res, next) => {
 
   if (token) {
     try {
-      const decoded = jwt.verify(token, process.env.JWT_ACCESS_SECRET || process.env.JWT_SECRET);
-      req.user = await User.findById(decoded.userId).select('-password');
+      const decoded = jwt.verify(token, getAccessSecret());
+      const userId = decoded.userId || decoded.id || decoded._id;
+
+      if (!userId) {
+        return res.status(401).json({ message: 'Not authorized, invalid token payload' });
+      }
+
+      req.user = await User.findById(userId).select('-password');
 
       if (!req.user) {
         return res.status(401).json({ message: 'User not found' });
@@ -36,11 +45,17 @@ export const protectRoute = protect;
 
 // Admin Middleware
 export const admin = (req, res, next) => {
-  const isAdminUser = req.user && (req.user.isAdmin || req.user.role === 'admin' || req.user.isAdminUser?.());
+  const isAdminUser = Boolean(
+    req.user && (
+      req.user.isAdmin === true ||
+      req.user.role === 'admin' ||
+      (typeof req.user.isAdminUser === 'function' && req.user.isAdminUser())
+    )
+  );
 
   if (isAdminUser) {
     next();
   } else {
-    res.status(401).json({ message: 'Not authorized as an admin' });
+    res.status(403).json({ message: 'Not authorized as an admin' });
   }
 };
