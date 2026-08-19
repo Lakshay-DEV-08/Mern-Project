@@ -1,82 +1,22 @@
-# -----------------------------------------------------------------------------
-# Environment & Secrets (CRITICAL: Never commit secrets to Git)
-# -----------------------------------------------------------------------------
-.env
-.env*
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.env.*
-*.pem
-*.key
-*.cert
-
-# -----------------------------------------------------------------------------
-# Dependencies
-# -----------------------------------------------------------------------------
+# Node dependencies
 node_modules/
-/.pnp
-.pnp.js
-.yarn/install-state.gz
 
-# -----------------------------------------------------------------------------
-# Production Builds & Outputs
-# -----------------------------------------------------------------------------
+# Build outputs
 dist/
-dist-ssr/
 build/
-out/
-*.local
 
-# -----------------------------------------------------------------------------
-# Logs & Debugging
-# -----------------------------------------------------------------------------
-logs
-*.log
+# Environment files
+.env
+*.env
+
+# Local VS Code settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-# -----------------------------------------------------------------------------
-# Operating System & Cache Files
-# -----------------------------------------------------------------------------
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-Desktop.ini
-
-# -----------------------------------------------------------------------------
-# Editor & IDE Directories
-# -----------------------------------------------------------------------------
-.vscode/
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-*~
-*.sublime-project
-*.sublime-workspace
-
-# -----------------------------------------------------------------------------
-# Testing & Coverage
-# -----------------------------------------------------------------------------
-coverage/
-.nyc_output/
-
-# -----------------------------------------------------------------------------
-# Temporary & Cache Files
-# -----------------------------------------------------------------------------
-.vite/
-.eslintcache
-.cache/
-tmp/
-temp/
